@@ -33,7 +33,9 @@ function downloadAndDraftEmail(file: File) {
 
 async function share(file: File): Promise<void> {
   try {
-    await navigator.share({ files: [file], title: SHARE_TITLE, text: SHARE_TEXT });
+    // Share only the file: passing title/text alongside files causes iOS/macOS share sheets
+    // (especially Copy) to put multiple/duplicate items on the clipboard or in target apps.
+    await navigator.share({ files: [file] });
   } catch (err) {
     if (err instanceof DOMException && err.name === "AbortError") return; // user closed the sheet
     if (err instanceof DOMException && err.name === "NotAllowedError") {
